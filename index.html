@@ -12,17 +12,8 @@
   // Календарь залов (страница открывается только с Google-аккаунтом Cru)
   // Адрес с доменом cru.md: Google сам попросит войти в аккаунт Cru (без домена при чужом аккаунте — «Не удалось открыть файл»)
   var CAL = 'https://script.google.com/a/macros/cru.md/s/AKfycby_q77wOATSQUB05bC4EyOTrtDqeSybMVqW-s0BjYF01cdqrllpyVoyHGqjGjkLf7k/exec';
-  // Значок на экране телефона открывает этот адрес с ?go — сразу переходим в календарь.
-  // На iPhone значок всегда открывается в Safari; если значок добавлен из Chrome (b=chrome) — открываем в Chrome,
-  // где человек уже вошел в Google и страница его помнит. Нет Chrome — через 2 секунды открываем здесь.
-  if (/[?&]go\b/.test(location.search)) {
-    if (/[?&]b=chrome\b/.test(location.search) && /iPhone|iPad|iPod/.test(navigator.userAgent) && !/CriOS/.test(navigator.userAgent)) {
-      location.href = 'googlechromes://' + CAL.replace(/^https:\/\//, '');
-      setTimeout(function () { if (!document.hidden) location.replace(CAL); }, 2000);
-    } else {
-      location.replace(CAL);
-    }
-  }
+  // Значок на экране телефона открывает этот адрес с ?go — сразу переходим в календарь (в том же браузере)
+  if (/[?&]go\b/.test(location.search)) location.replace(CAL);
 </script>
 <style>
   body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#F0EFEE; color:#111; }
@@ -60,9 +51,8 @@
       <li>Выберите «Добавить на главный экран».</li>
     </ol>
   </div>
-  <p class="note">Добавляйте значок из того браузера, где вы вошли в Google-аккаунт Cru (обычно Chrome) —
-    значок будет открывать календарь в нем. Первый раз откройте календарь из меню бота в Google Chat
-    (кнопка «Календарь залов») — после этого страница будет узнавать вас и по значку.</p>
+  <p class="note">Если календарь попросит войти — войдите в свой аккаунт Cru (страница «Global ID»).
+    Это нужно один раз в каждом браузере.</p>
 </main>
 <script>
   document.getElementById('open').href = CAL;
@@ -71,7 +61,7 @@
   if (android) document.getElementById('ios').style.display = 'none';
   // Адрес, который сохранит «На экран Домой», — с ?go: значок будет сразу открывать календарь
   // Добавляют из Chrome на iPhone — значок будет открывать календарь в Chrome
-  try { history.replaceState(null, '', location.pathname + '?go=1' + (/CriOS/.test(navigator.userAgent) ? '&b=chrome' : '')); } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
 </script>
 </body>
 </html>
