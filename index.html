@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Залы Cru</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FFD000">
+<script>
+  // Календарь залов (страница открывается только с Google-аккаунтом Cru)
+  var CAL = 'https://script.google.com/macros/s/AKfycby_q77wOATSQUB05bC4EyOTrtDqeSybMVqW-s0BjYF01cdqrllpyVoyHGqjGjkLf7k/exec';
+  // Значок на экране телефона открывает этот адрес с ?go — сразу переходим в календарь
+  if (/[?&]go\b/.test(location.search)) location.replace(CAL);
+</script>
+<style>
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#F0EFEE; color:#111; }
+  header { background:#111; color:#fff; padding:14px 18px; font-weight:700; font-size:18px; }
+  header span { color:#FFD000; }
+  main { max-width:480px; margin:0 auto; padding:24px 18px; }
+  .logo { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+  .logo img { width:72px; height:72px; border-radius:16px; }
+  .logo b { font-size:24px; }
+  .btn { display:block; text-align:center; background:#FFD000; color:#111; font-weight:700; font-size:18px; padding:14px; border-radius:999px; text-decoration:none; margin:18px 0 26px; }
+  .card { background:#fff; border-radius:14px; padding:14px 16px; margin-bottom:12px; line-height:1.45; }
+  .card h2 { font-size:16px; margin:0 0 6px; }
+  ol { margin:0; padding-left:20px; }
+  .note { font-size:13px; color:#666; }
+</style>
+</head>
+<body>
+<header>Office Booking · <span>Залы Cru</span></header>
+<main>
+  <div class="logo"><img src="apple-touch-icon.png" alt=""><div><b>Залы Cru</b><div class="note">Календарь и бронь залов офиса</div></div></div>
+  <a class="btn" href="" id="open">Открыть календарь залов</a>
+
+  <div class="card" id="ios">
+    <h2>📱 Значок на экране iPhone</h2>
+    <ol>
+      <li>Нажмите «Поделиться» (квадрат со стрелкой) — внизу в Safari или вверху справа в Chrome.</li>
+      <li>Выберите «На экран “Домой”».</li>
+      <li>Нажмите «Добавить».</li>
+    </ol>
+  </div>
+  <div class="card" id="android">
+    <h2>📱 Значок на экране Android</h2>
+    <ol>
+      <li>Нажмите ⋮ (вверху справа в Chrome).</li>
+      <li>Выберите «Добавить на главный экран».</li>
+    </ol>
+  </div>
+  <p class="note">Первый раз откройте календарь из меню бота в Google Chat (кнопка «Календарь залов») —
+    после этого страница будет узнавать вас и по значку.</p>
+</main>
+<script>
+  document.getElementById('open').href = CAL;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), android = /Android/.test(navigator.userAgent);
+  if (ios) document.getElementById('android').style.display = 'none';
+  if (android) document.getElementById('ios').style.display = 'none';
+  // Адрес, который сохранит «На экран Домой», — с ?go: значок будет сразу открывать календарь
+  try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+</script>
+</body>
+</html>
