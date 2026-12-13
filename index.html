@@ -28,30 +28,35 @@
   .card h2 { font-size:16px; margin:0 0 6px; }
   ol { margin:0; padding-left:20px; }
   .note { font-size:13px; color:#666; }
+  header { display:flex; align-items:center; }
+  .langsw { margin-left:auto; display:flex; border:1px solid #555; border-radius:999px; overflow:hidden; }
+  .langsw button { background:none; border:0; color:#fff; font:700 13px inherit; font-family:inherit; padding:5px 10px; cursor:pointer; }
+  .langsw button.on { background:#FFD000; color:#111; }
 </style>
 </head>
 <body>
-<header>Office Booking · <span>Залы Cru</span></header>
+<header><div>Office Booking · <span data-ro="Săli Cru">Залы Cru</span></div>
+  <span class="langsw"><button data-lang="ru" title="Русский">RU</button><button data-lang="ro" title="Română">RO</button></span></header>
 <main>
-  <div class="logo"><img src="apple-touch-icon.png" alt=""><div><b>Залы Cru</b><div class="note">Календарь и бронь залов офиса</div></div></div>
-  <a class="btn" href="" id="open">Открыть календарь залов</a>
+  <div class="logo"><img src="apple-touch-icon.png" alt=""><div><b data-ro="Săli Cru">Залы Cru</b><div class="note" data-ro="Calendarul și rezervarea sălilor din birou">Календарь и бронь залов офиса</div></div></div>
+  <a class="btn" href="" id="open" data-ro="Deschide calendarul sălilor">Открыть календарь залов</a>
 
   <div class="card" id="ios">
-    <h2>📱 Значок на экране iPhone</h2>
+    <h2 data-ro="📱 Pictogramă pe ecranul iPhone">📱 Значок на экране iPhone</h2>
     <ol>
-      <li>Нажмите «Поделиться» (квадрат со стрелкой) — внизу в Safari или вверху справа в Chrome.</li>
-      <li>Выберите «На экран “Домой”».</li>
-      <li>Нажмите «Добавить».</li>
+      <li data-ro="Apăsați «Partajează» (pătratul cu săgeată) — jos în Safari sau sus în dreapta în Chrome.">Нажмите «Поделиться» (квадрат со стрелкой) — внизу в Safari или вверху справа в Chrome.</li>
+      <li data-ro="Alegeți «Adaugă pe ecranul principal».">Выберите «На экран “Домой”».</li>
+      <li data-ro="Apăsați «Adaugă».">Нажмите «Добавить».</li>
     </ol>
   </div>
   <div class="card" id="android">
-    <h2>📱 Значок на экране Android</h2>
+    <h2 data-ro="📱 Pictogramă pe ecranul Android">📱 Значок на экране Android</h2>
     <ol>
-      <li>Нажмите ⋮ (вверху справа в Chrome).</li>
-      <li>Выберите «Добавить на главный экран».</li>
+      <li data-ro="Apăsați ⋮ (sus în dreapta în Chrome).">Нажмите ⋮ (вверху справа в Chrome).</li>
+      <li data-ro="Alegeți «Adaugă pe ecranul de pornire».">Выберите «Добавить на главный экран».</li>
     </ol>
   </div>
-  <p class="note">Первый раз в новом браузере: если попросит — войдите в аккаунт Cru (страница «Global ID»),
+  <p class="note" data-ro="Prima dată într-un browser nou: dacă vi se cere, intrați în contul Cru (pagina «Global ID»), apoi în calendar apăsați «🔑 Intrați» — codul de intrare îl trimite botul Office Booking în Google Chat. Mai departe calendarul vă va recunoaște singur.">Первый раз в новом браузере: если попросит — войдите в аккаунт Cru (страница «Global ID»),
     затем на календаре нажмите «🔑 Войти» — код для входа пришлет бот Office Booking в Google Chat.
     Дальше календарь будет узнавать вас сам.</p>
 </main>
@@ -63,6 +68,30 @@
   // Адрес, который сохранит «На экран Домой», — с ?go: значок будет сразу открывать календарь
   // Добавляют из Chrome на iPhone — значок будет открывать календарь в Chrome
   try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+
+  // Два языка (задача 21): по языку телефона (румынский → RO, остальные → RU); кнопки RU / RO важнее и запоминаются
+  var LANG = (function () {
+    try { var s = localStorage.getItem('zaly_lang'); if (s === 'ru' || s === 'ro') return s; } catch (e) {}
+    var first = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    return /^ro\b|^ro-|^mo\b/.test(first) ? 'ro' : 'ru';
+  })();
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.title = LANG === 'ro' ? 'Săli Cru' : 'Залы Cru';
+    document.querySelectorAll('[data-ro]').forEach(function (el) {
+      if (el.__ru === undefined) el.__ru = el.textContent;
+      el.textContent = LANG === 'ro' ? el.getAttribute('data-ro') : el.__ru;
+    });
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === LANG); });
+  }
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      LANG = b.getAttribute('data-lang');
+      try { localStorage.setItem('zaly_lang', LANG); } catch (e) {}
+      applyLang();
+    });
+  });
+  applyLang();
 </script>
 </body>
 </html>
