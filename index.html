@@ -12,8 +12,9 @@
   // Календарь залов (страница открывается только с Google-аккаунтом Cru)
   // Адрес с доменом cru.md: Google сам попросит войти в аккаунт Cru (без домена при чужом аккаунте — «Не удалось открыть файл»)
   var CAL = 'https://script.google.com/a/macros/cru.md/s/AKfycby_q77wOATSQUB05bC4EyOTrtDqeSybMVqW-s0BjYF01cdqrllpyVoyHGqjGjkLf7k/exec';
-  // Значок на экране телефона открывает этот адрес с ?go — сразу переходим в календарь (в том же браузере)
-  if (/[?&]go\b/.test(location.search)) location.replace(CAL);
+  // Значок на экране телефона открывает этот адрес с ?go — сразу переходим в календарь (в том же браузере);
+  // i=1 — «открыто значком»: календарь больше не показывает подсказку, как добавить значок
+  if (/[?&]go\b/.test(location.search)) location.replace(CAL + '?i=1');
 </script>
 <style>
   body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#F0EFEE; color:#111; }
@@ -56,9 +57,9 @@
       <li data-ro="Alegeți «Adaugă pe ecranul de pornire».">Выберите «Добавить на главный экран».</li>
     </ol>
   </div>
-  <p class="note" data-ro="Prima dată într-un browser nou: dacă vi se cere, intrați în contul Cru (pagina «Global ID»), apoi în calendar apăsați «🔑 Intrați» — codul de intrare îl trimite botul Office Booking în Google Chat. Mai departe calendarul vă va recunoaște singur.">Первый раз в новом браузере: если попросит — войдите в аккаунт Cru (страница «Global ID»),
-    затем на календаре нажмите «🔑 Войти» — код для входа пришлет бот Office Booking в Google Chat.
-    Дальше календарь будет узнавать вас сам.</p>
+  <p class="note" data-ro="Prima dată într-un browser nou: dacă vi se cere, intrați în contul Cru (pagina «Global ID»), apoi în calendar apăsați «Intrați cu contul Cru» și «Deschide calendarul sălilor» — fără cod. Mai departe calendarul vă va recunoaște singur. Rezervă: «🔑 Intrați cu cod» — codul îl trimite botul Office Booking în Google Chat.">Первый раз в новом браузере: если попросит — войдите в аккаунт Cru (страница «Global ID»),
+    затем на календаре нажмите «Войти через аккаунт Cru» и «Открыть календарь залов» — без кода.
+    Дальше календарь будет узнавать вас сам. Запасной способ: «🔑 Войти кодом» — код пришлет бот Office Booking в Google Chat.</p>
 </main>
 <script>
   document.getElementById('open').href = CAL;
