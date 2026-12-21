@@ -35,7 +35,6 @@
   .card h2 { font-size:16px; margin:0 0 6px; }
   ol { margin:0; padding-left:20px; }
   .note { font-size:13px; color:#565652; }
-  .guide { display:block; text-align:center; color:#000; font-weight:600; margin:-12px 0 24px; }
   header { display:flex; align-items:center; }
   .langsw { margin-left:auto; display:flex; border:1px solid #555; border-radius:999px; overflow:hidden; }
   .langsw button { background:none; border:0; color:#fff; font:700 13px inherit; font-family:inherit; padding:5px 10px; cursor:pointer; }
@@ -48,7 +47,6 @@
 <main>
   <div class="logo"><img src="apple-touch-icon.png" alt=""><div><b data-ro="Săli Cru">Залы Cru</b><div class="note" data-ro="Calendarul și rezervarea sălilor din birou">Календарь и бронь залов офиса</div></div></div>
   <a class="btn" href="" id="open" data-ro="Deschide calendarul sălilor">Открыть календарь залов</a>
-  <a class="guide" href="instrukciya/" id="guide" data-ro="📖 Cum rezervați o sală — ghid ilustrat">📖 Как забронировать зал — инструкция в картинках</a>
 
   <div class="card" id="ios">
     <h2 data-ro="📱 Pictogramă pe ecranul iPhone">📱 Значок на экране iPhone</h2>
@@ -92,7 +90,6 @@
       el.textContent = LANG === 'ro' ? el.getAttribute('data-ro') : el.__ru;
     });
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === LANG); });
-    document.getElementById('guide').href = LANG === 'ro' ? 'instrukciya/ro.html' : 'instrukciya/';
   }
   document.querySelectorAll('[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () {
