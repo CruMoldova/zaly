@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>Cum rezervați o sală</title>
+<meta name="claude:search" content="Ghid ilustrat pentru angajații Cru: cum rezervați o sală pe pagina «Calendarul sălilor» (booking.cru.md) și cum adăugați botul Office Booking în Google Chat. Versiunea în română a instrucțiunii.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Цвета Cru: желтый #FFD000, черный, белый, серый #F0EFEE; дополнительные — зеленый #24C976, киноварь #D34400, графит #565652 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#F0EFEE,#1b1b1a);--line:light-dark(#dcdad7,#333);--mut:light-dark(#565652,#bdbcb8);--y:#FFD000;--ok:light-dark(#e3f8ec,#0f2a1c);--okb:#24C976;--bad:light-dark(#fbe9e0,#331a0e);--badb:#D34400;--ylt:light-dark(#FFF3B8,#2b2508)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(25px,3.4vw,34px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.hero{background:#000;color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Sora,Inter,sans-serif;color:var(--y)}
+.brand img{height:64px;width:auto;margin:-14px -6px -14px -14px}
+.lang{display:flex;border:1.5px solid #fff;border-radius:999px;overflow:hidden;font-weight:700;font-size:14px}
+.lang a,.lang b{padding:5px 12px;text-decoration:none}.lang b{background:var(--y);color:#000}
+.lead{font-size:18px;color:#fff;margin:16px 0 26px}
+.go{display:inline-block;background:var(--y);color:#000;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;font-size:18px}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);color:#000;font:800 17px/34px Sora,sans-serif;text-align:center}
+.steps b{color:#fff}.steps span{color:#fff;opacity:.85}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pair .phone:nth-child(2){margin-top:48px}
+.phone{margin:0;border:7px solid #262626;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.35);position:relative}
+.crop{border-radius:16px;border-width:5px}
+.phone .win{overflow:hidden;aspect-ratio:var(--w,375)/var(--h,812)}
+.phone img{display:block;width:100%;transform:translateY(calc(-100% * var(--t,0) / var(--H,812)))}
+.pc{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.pc .bar3{height:22px;background:#e6e4e1;display:flex;gap:6px;align-items:center;padding-left:10px}.pc .bar3 i{width:9px;height:9px;border-radius:50%;background:#bdbab5}
+.pc .win{overflow:hidden;aspect-ratio:1280/var(--h,800)}.pc img{display:block;width:100%}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;text-align:center}
+.nav{position:sticky;top:0;z-index:5;background:var(--y);color:#000}
+.nav .in{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:none;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{background:#000;color:var(--y);outline:none}
+.sec{border-top:1px solid var(--line)}
+.sec:nth-of-type(even){background:var(--soft)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;align-items:start}.shots .phone{max-width:300px}
+.num{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.num .n{width:42px;height:42px;line-height:42px;font-size:20px}
+.num h2{margin:0}
+ul.f,ol.f{padding-left:0;list-style:none;margin:6px 0 14px;display:grid;gap:8px}
+ul.f li{padding-left:18px;position:relative}ul.f li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 1px #000}
+ol.f{counter-reset:s}ol.f li{counter-increment:s;padding-left:34px;position:relative}
+ol.f li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#000;color:var(--y);font:700 13px/24px Sora,sans-serif;text-align:center}
+.k{display:inline-block;background:var(--y);color:#000;font-weight:600;border-radius:999px;padding:0 10px;font-size:15px;white-space:nowrap}
+.kb{display:inline-block;border:1.5px solid currentColor;font-weight:600;border-radius:999px;padding:0 10px;font-size:15px;white-space:nowrap}
+.note{border-radius:12px;padding:14px 16px;margin:14px 0;max-width:66ch}
+.note.ok{background:var(--ok);border-left:5px solid var(--okb)}
+.note.bad{background:var(--bad);border-left:5px solid var(--badb)}
+.note.y{background:var(--ylt);border-left:5px solid var(--y)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 16px;font-size:15px}
+.legend span{display:flex;gap:8px;align-items:center}.legend i{width:30px;height:18px;border-radius:5px;display:inline-block}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:8px}
+.rule{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;border-top:5px solid var(--y)}
+.rule b{display:block;font:800 28px/1.05 Sora,sans-serif;margin-bottom:6px}
+.rule p{margin:0;font-size:15.5px}
+.foot{background:#000;color:#fff;font-size:14.5px}
+.foot p{max-width:none;opacity:.85}
+/* Схема чата с ботом (не снимок экрана) */
+.chat{max-width:360px;border:7px solid #262626;border-radius:30px;overflow:hidden;background:#fff;color:#1f1f1f;box-shadow:0 14px 40px rgba(0,0,0,.25);font-size:14.5px;line-height:1.4}
+.chat .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e3e3e3}
+.ava{flex:none;width:34px;height:34px;border-radius:50%;background:#000;display:grid;place-items:center}
+.ava img{width:30px}
+.chat .hd b{display:block;font-size:15px}.chat .hd small{color:#5f6368;font-size:12px}
+.chat .bd{padding:14px;display:grid;gap:10px;background:#fff}
+.chat .msg{display:flex;gap:10px;align-items:flex-start}
+.chat .who{font-size:12.5px;color:#5f6368;margin-bottom:3px}.chat .who b{color:#1f1f1f}
+.card{border:1px solid #dadce0;border-radius:12px;overflow:hidden}
+.card div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid #eee}.card div:first-child{border-top:0}
+.card i{font-style:normal;width:20px;text-align:center}
+.card span{flex:1}.card span b{display:block;font-size:14px}.card span small{color:#5f6368;font-size:12px}
+.card em{font-style:normal;font-size:12.5px;font-weight:600;color:#0b57d0;border:1px solid #c4c7c5;border-radius:999px;padding:3px 10px}
+.chat .in2{margin:0 14px 14px;border:1px solid #dadce0;border-radius:999px;padding:9px 14px;color:#80868b}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:8px 0 14px}
+.why div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.why b{display:block}
+.go2{display:inline-block;background:#000;color:var(--y);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;margin:4px 8px 4px 0}:root[data-theme=dark] .go2{background:var(--y);color:#000}@media(prefers-color-scheme:dark){.go2{background:var(--y);color:#000}}
+.links{margin:4px 0 14px}
+@media(max-width:820px){.hero .in,.row{grid-template-columns:1fr}.pair{max-width:520px}}
+@media(max-width:600px){.nav .in{padding-inline:12px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <div class="top">
+        <div class="brand"><img src="img/cru-white.svg" alt="Cru">Calendarul sălilor</div>
+        <div class="lang" aria-label="Limba"><a href="index.html" lang="ru">RU</a><b>RO</b></div>
+      </div>
+      <h1>Cum rezervați o sală</h1>
+      <p class="lead">Sălile din oficiu se rezervă pe pagina «Calendarul sălilor» — de pe telefon sau calculator. Botul Office Booking din Google Chat trimite confirmări și mementouri.</p>
+      <a class="go" href="https://booking.cru.md/">Deschide booking.cru.md</a>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b>Deschideți booking.cru.md</b><br><span>prima dată intrați cu contul Cru</span></div></li>
+        <li><span class="n">2</span><div><b>Adăugați botul Office Booking în Google Chat</b><br><span>o singură dată — ca să primiți notificări</span></div></li>
+        <li><span class="n">3</span><div><b>Apăsați pe un interval liber la sala dorită</b><br><span>completați evenimentul și contul și apăsați «Rezervă»</span></div></li>
+      </ol>
+    </div>
+    <div class="pair">
+      <figure class="phone"><div class="win"><img src="img/ro/den.jpg" alt="Vizualizarea «Zi» pe telefon: sălile cu intervalele libere"></div></figure>
+      <figure class="phone"><div class="win"><img src="img/ro/zapolneno.jpg" alt="Formularul completat cu butonul «Rezervă»"></div></figure>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Secțiuni"><div class="in">
+  <a href="#vhod">Intrare</a><a href="#bot">Botul din Chat</a><a href="#vremya">Timp liber</a><a href="#forma">Formular</a><a href="#bron">Rezervă</a><a href="#zanyato">Dacă e ocupat</a><a href="#povtor">Repetare</a><a href="#moi">Rezervările mele</a><a href="#pravila">Reguli</a>
+</div></nav>
+
+<section class="band sec" id="vhod"><div class="in row">
+  <div>
+    <div class="num"><span class="n">1</span><h2>Deschideți pagina și intrați</h2></div>
+    <p>Deschideți <a href="https://booking.cru.md/"><b>booking.cru.md</b></a> și apăsați <span class="k">Deschide calendarul sălilor</span>. Linkul către calendar este și în meniul botului Office Booking din Google Chat.</p>
+    <p>Prima dată într-un browser nou, Google vă poate cere să intrați în contul Cru (pagina «Global ID»). Apoi, în calendar, apăsați <span class="k">Intrați cu contul Cru</span>. Mai departe pagina vă va recunoaște singură.</p>
+    <p>Până nu intrați, calendarul poate fi doar privit. Variantă de rezervă — <span class="kb">🔑 Intrați cu cod</span>: codul îl trimite botul în Google Chat.</p>
+    <h3>Pictogramă pe ecranul telefonului</h3>
+    <p>Pe <a href="https://booking.cru.md/">booking.cru.md</a> găsiți indicații cum să puneți pictograma «Săli Cru» pe ecranul unui iPhone sau Android — atunci calendarul se deschide dintr-o atingere.</p>
+    <div class="note y">Nu trimiteți altora linkul către calendar din meniul botului: cu el se rezervă în numele dvs.</div>
+  </div>
+  <div class="shots">
+    <figure class="phone crop" style="--h:530"><div class="win"><img src="img/ro/vhod.jpg" alt="Pagina booking.cru.md cu butonul «Deschide calendarul sălilor»"></div><figcaption>booking.cru.md</figcaption></figure>
+    <figure class="phone crop" style="--h:350"><div class="win"><img src="img/ro/voiti.jpg" alt="Calendarul înainte de intrare: butoanele «Intrați cu contul Cru» și «Intrați cu cod»"></div><figcaption>Încă nu ați intrat — butoanele de intrare</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="bot"><div class="in row">
+  <div>
+    <div class="num"><span class="n">2</span><h2>Adăugați botul în Google Chat</h2></div>
+    <p>Toate mesajele despre rezervările dvs. vin de la botul <b>Office Booking</b>, în chatul personal din Google Chat. Trebuie adăugat o singură dată — de pe telefon — în aplicația Google Chat (<a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.google.android.apps.dynamite">Android</a>, <a target="_blank" rel="noopener" href="https://apps.apple.com/app/google-chat/id1163852619">iPhone</a>) sau în Gmail, ori de pe calculator — <a target="_blank" rel="noopener" href="https://chat.google.com/"><b>chat.google.com</b></a>.</p>
+    <ol class="f">
+      <li>Deschideți <a target="_blank" rel="noopener" href="https://chat.google.com/">Google Chat</a> și apăsați <span class="kb">＋ Chat nou</span>.</li>
+      <li>În căutare scrieți <b>Office Booking</b>.</li>
+      <li>Alegeți <b>Office Booking</b> cu mențiunea «Aplicație» și începeți chatul.</li>
+      <li>Botul răspunde «Bună ziua!» și arată meniul — gata.</li>
+    </ol>
+    <div class="links"><a class="go2" target="_blank" rel="noopener" href="https://chat.google.com/">Deschide Google Chat</a><a class="go2" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.google.android.apps.dynamite">Chat pentru Android</a><a class="go2" target="_blank" rel="noopener" href="https://apps.apple.com/app/google-chat/id1163852619">Chat pentru iPhone</a></div>
+    <p style="font-size:15px;color:var(--mut)">Google nu oferă un link direct către chatul cu botul — găsiți-l prin căutare, ca la pasul 2.</p>
+    <h3>Ce trimite botul</h3>
+    <div class="why">
+      <div><b>✅ Rezervare creată</b>modificată sau anulată</div>
+      <div><b>⏰ Memento</b>cu o zi înainte: confirmați sau anulați</div>
+      <div><b>🙏 Cereri de a ceda</b>și răspunsuri la cererile dvs.</div>
+      <div><b>⏳ EUROPE</b>când rezervarea a fost confirmată</div>
+      <div><b>🔑 Cod de intrare</b>dacă intrarea cu contul nu a reușit</div>
+    </div>
+    <p>Din meniul botului puteți vedea și sălile libere azi și mâine, rezervările dvs. și puteți deschide «Calendarul sălilor».</p>
+    <div class="note y">Fără bot rezervările funcționează, dar nu veți afla că cineva vă cere să cedați sala și veți rata mementoul.</div>
+  </div>
+  <figure style="margin:0">
+    <div class="chat" role="img" aria-label="Schemă: chatul personal cu botul Office Booking, salutul și meniul">
+      <div class="hd"><span class="ava"><img src="img/cru-white.svg" alt=""></span><div><b>Office Booking</b><small>Aplicație</small></div></div>
+      <div class="bd">
+        <div class="msg"><div style="flex:1">
+          <div class="who"><b>Office Booking</b> · Aplicație</div>
+          <p style="margin:0 0 8px">Bună ziua! Sunt botul pentru rezervarea sălilor din oficiu.</p>
+          <div class="card">
+            <div><i>📅</i><span><b>Libere azi</b><small>ocuparea tuturor sălilor</small></span><em>Deschide</em></div>
+            <div><i>🗓</i><span><b>Libere mâine</b><small>ocuparea tuturor sălilor</small></span><em>Deschide</em></div>
+            <div><i>🔖</i><span><b>Rezervările mele</b><small>modifica sau anula</small></span><em>Deschide</em></div>
+            <div><i>🗂</i><span><b>Calendarul sălilor</b><small>rezervare în browser</small></span><em>Deschide</em></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="in2">Mesaj</div>
+    </div>
+    <figcaption>Schemă: așa arată chatul cu botul după adăugare</figcaption>
+  </figure>
+</div></section>
+
+<section class="band sec" id="vremya"><div class="in">
+  <div class="row">
+    <div>
+      <div class="num"><span class="n">3</span><h2>Găsiți un interval liber</h2></div>
+      <p>Pe telefon calendarul se deschide în vizualizarea <b>«Zi»</b>: la fiecare sală se vede ce e ocupat, iar dedesubt — butoane cu intervalele libere, de exemplu <span class="kb">13:30–24:00</span>. Apăsați un astfel de buton — se deschide formularul de rezervare.</p>
+      <p>Altă zi — banda cu zilele săptămânii de sus, săgețile <span class="kb">←</span> <span class="kb">→</span> sau alegerea datei. Comutatorul <span class="kb">Lună</span> <span class="kb">Săptămână</span> <span class="kb">Zi</span> schimbă vizualizarea.</p>
+      <h3>Ce înseamnă culorile</h3>
+      <div class="legend">
+        <span><i style="background:#FFD000"></i>ocupat</span>
+        <span><i style="background:#fff;border:2px dashed #FFD000"></i>așteaptă confirmarea</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#d6d3cf 0 4px,#e6e4e1 4px 8px)"></i>blocare (sala închisă)</span>
+        <span><i style="background:#F0EFEE;border:1px solid #dcdad7"></i>liber</span>
+      </div>
+      <p>Rezervările dvs. au chenar negru. <span class="kb">🔍 Căutare</span> găsește rezervări după un cuvânt, <span class="kb">Filtru</span> lasă doar sălile dorite sau doar rezervările dvs.</p>
+    </div>
+    <figure class="phone" style="max-width:340px"><div class="win"><img src="img/ro/den.jpg" alt="Vizualizarea «Zi»: sălile AFRICA și ASIA cu timp ocupat și liber"></div><figcaption>Telefon, vizualizarea «Zi»</figcaption></figure>
+  </div>
+  <h3 style="margin-top:34px">Pe calculator</h3>
+  <p>Pe calculator se vede toată săptămâna: sălile pe rânduri, zilele pe coloane. Apăsați pe o celulă liberă. În vizualizarea «Zi» puteți alege timpul trăgând cu mouse-ul pe rândul sălii.</p>
+  <div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <figure class="pc"><div class="bar3"><i></i><i></i><i></i></div><div class="win" style="--h:760"><img src="img/ro/nedelya.jpg" alt="Vizualizarea «Săptămână» pe calculator"></div><figcaption>Săptămână</figcaption></figure>
+    <figure class="pc"><div class="bar3"><i></i><i></i><i></i></div><div class="win" style="--h:620"><img src="img/ro/den-pk.jpg" alt="Vizualizarea «Zi» pe calculator: scara timpului pe săli"></div><figcaption>Zi — puteți trage cu mouse-ul</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="forma"><div class="in row">
+  <div>
+    <div class="num"><span class="n">4</span><h2>Completați formularul</h2></div>
+    <p>Data, ora și sala sunt deja completate după ce ați apăsat. Rămâne puțin:</p>
+    <ul class="f">
+      <li><b>Eveniment</b> — sus în formular: ce va fi, de exemplu «Întâlnirea echipei».</li>
+      <li><b>Început și Sfârșit</b> — apăsați și alegeți ora din listă (pas de 10 minute). Sfârșit după miezul nopții — rezervare peste noapte.</li>
+      <li><b>Sala</b> — se pot alege mai multe; <span class="kb">Tot etajul 3</span> alege toate sălile de la etajul 3 deodată.</li>
+      <li><b>Cont</b> — începeți să tastați numărul sau denumirea și alegeți din listă. Sau apăsați ▾ ca să le vedeți pe toate. «Fără plată» — doar pentru sălile de la etajul 3.</li>
+      <li><b>Responsabil</b> — este completat numele dvs. Dacă întâlnirea o conduce altcineva, scrieți numele lui.</li>
+      <li><b>Repetare</b> — dacă întâlnirea este regulată (detalii mai jos).</li>
+    </ul>
+    <div class="note ok">Jos în formular pagina verifică singură sala. Verde <b>«Liber»</b> — puteți rezerva.</div>
+  </div>
+  <div class="shots">
+    <figure class="phone"><div class="win"><img src="img/ro/forma.jpg" alt="Formularul gol «Rezervare nouă»"></div><figcaption>Formularul s-a deschis</figcaption></figure>
+    <figure class="phone crop" style="--t:180;--h:340"><div class="win"><img src="img/ro/vremya.jpg" alt="Lista orelor de început"></div><figcaption>Alegerea orei</figcaption></figure>
+    <figure class="phone crop" style="--h:330"><div class="win"><img src="img/ro/schet.jpg" alt="Căutarea contului: s-a tastat 12, în listă 1240 Students Ministry"></div><figcaption>Căutarea contului după număr</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="bron"><div class="in row">
+  <div>
+    <div class="num"><span class="n">5</span><h2>Apăsați «Rezervă»</h2></div>
+    <p>Când totul e completat, butonul de jos devine galben — <span class="k">Rezervă</span>. Cât timp lipsește ceva, pe el scrie ce trebuie completat.</p>
+    <p>După apăsare apare <b>«Rezervat: ASIA · 22.12 · 16:30–17:30»</b>, iar botul trimite un mesaj despre rezervare în chatul personal. Rezervarea se vede imediat de toți în calendar și în Google Calendar «Office Calendar» — <a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/u/0?cid=Y3J1Lm9yZ19sYWp0amtnNWFmcXR1bm11OGI3bTM0Mjh0a0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t">adăugați-l în lista dvs. de calendare</a>, ca să vedeți ocuparea sălilor lângă întâlnirile dvs.</p>
+    <p>V-ați greșit? Butonul <span class="kb">✏️ Modifică</span> e chiar acolo, sau mai târziu — în «Rezervările mele».</p>
+  </div>
+  <div class="shots">
+    <figure class="phone"><div class="win"><img src="img/ro/zapolneno.jpg" alt="Formularul completat, butonul «Rezervă»"></div><figcaption>Totul e completat</figcaption></figure>
+    <figure class="phone"><div class="win"><img src="img/ro/zabronirovano.jpg" alt="Mesajul «Rezervat»"></div><figcaption>Gata</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="zanyato"><div class="in row">
+  <div>
+    <div class="num"><span class="n">6</span><h2>Dacă ora este ocupată</h2></div>
+    <p>Pagina arată cine a ocupat sala și când, și propune cel mai apropiat interval liber. Apăsați <span class="kb">Alegeți această oră</span> — se completează în formular.</p>
+    <p>Dacă aveți nevoie anume de această oră, puteți <b>cere să vi se cedeze</b>: scrieți în câmpul «De ce aveți nevoie de această sală» și apăsați butonul de jos <span class="k">Cereți să cedeze</span>. Proprietarul rezervării primește un mesaj de la bot și răspunde «cedează» sau «refuză». Dacă cedează, rezervarea se face pe numele dvs.</p>
+    <div class="note bad">Între rezervările aceleiași săli trebuie să fie cel puțin <b>30 de minute</b>. De aceea timpul liber nu începe imediat după rezervarea altcuiva.</div>
+  </div>
+  <figure class="phone" style="max-width:340px"><div class="win"><img src="img/ro/zanyato.jpg" alt="Verificarea «Ocupat» cu cel mai apropiat interval liber și butonul «Alegeți această oră»"></div><figcaption>Ocupat — se propune altă oră</figcaption></figure>
+</div></section>
+
+<section class="band sec" id="povtor"><div class="in row">
+  <div>
+    <div class="num"><span class="n">7</span><h2>Întâlniri regulate și mai multe date</h2></div>
+    <p>În câmpul <b>Repetare</b> alegeți cum să se repete: zilnic, săptămânal, lunar, în zilele lucrătoare sau «Altceva…» (de exemplu, o dată la două săptămâni până la o anumită dată).</p>
+    <ul class="f">
+      <li><b>Mai multe date…</b> — bifați zilele dorite în calendar.</li>
+      <li><b>Ore diferite pe zile…</b> — pentru conferințe și tabere, unde fiecare zi are ora ei.</li>
+    </ul>
+    <p>Pagina verifică fiecare dată. Dacă o parte e ocupată, va spune, de exemplu, «Libere 3 din 4» — se rezervă doar cele libere.</p>
+    <h3>Sala EUROPE</h3>
+    <p>Rezervarea în EUROPE așteaptă confirmarea responsabilului de sală. Până la confirmare, în calendar rezervarea are chenar punctat cu ⏳, iar când e confirmată — botul vă scrie.</p>
+  </div>
+  <figure class="phone crop" style="--t:270;--h:320;max-width:360px"><div class="win"><img src="img/ro/povtor.jpg" alt="Lista variantelor de repetare"></div><figcaption>Variante de repetare</figcaption></figure>
+</div></section>
+
+<section class="band sec" id="moi"><div class="in row">
+  <div>
+    <div class="num"><span class="n">8</span><h2>Rezervările mele: modificare, anulare, confirmare</h2></div>
+    <p>Butonul <span class="k">📋 Rezervările mele</span> de sus arată toate rezervările dvs. viitoare. Apăsați pe o rezervare — apar <span class="kb">Arată în calendar</span>, <span class="kb">✏️ Modifică</span> și <span class="kb">🗑 Anulează</span>.</p>
+    <p>La o întâlnire regulată pagina întreabă ce să anuleze sau să modifice: doar această dată, aceasta și următoarele sau toate.</p>
+    <p><b>Numărul de pe buton</b> — câte lucruri așteaptă răspunsul dvs.: un memento despre rezervare sau cererea cuiva de a ceda sala.</p>
+    <div class="note y">Cu o zi înainte botul vă amintește de rezervare. Dacă încă e necesară — apăsați <b>Confirmă</b>, dacă nu — anulați-o, ca sala să rămână altora. Fără răspuns rezervarea nu dispare, dar va fi marcată «neconfirmată».</div>
+  </div>
+  <div class="shots">
+    <figure class="phone crop" style="--h:530"><div class="win"><img src="img/ro/moi.jpg" alt="Lista «Rezervările mele» cu butonul «Confirmă»"></div><figcaption>Lista rezervărilor</figcaption></figure>
+    <figure class="phone crop" style="--t:300;--h:230"><div class="win"><img src="img/ro/izmenit.jpg" alt="Butoanele «Arată în calendar», «Modifică», «Anulează»"></div><figcaption>Ați apăsat pe rezervare</figcaption></figure>
+    <figure class="phone crop" style="--t:300;--h:300"><div class="win"><img src="img/ro/otmena.jpg" alt="Anularea unei întâlniri regulate: doar acesta, acesta și următoarele, toate"></div><figcaption>Anularea unei întâlniri regulate</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="pravila"><div class="in">
+  <h2>Regulile pe scurt</h2>
+  <div class="rules">
+    <div class="rule"><b>30 min</b><p>între rezervările aceleiași săli.</p></div>
+    <div class="rule"><b>cu 1 oră</b><p>înainte de început — ultimul termen pentru a modifica sau anula rezervarea. Mai târziu — doar prin administrator.</p></div>
+    <div class="rule"><b>etajul 3</b><p>«Fără plată» se pot rezerva doar AFRICA, ASIA, EUROPE, AMERICA, AQUA.</p></div>
+    <div class="rule"><b>EUROPE</b><p>rezervarea așteaptă confirmarea responsabilului de sală.</p></div>
+    <div class="rule"><b>cu o zi înainte</b><p>botul amintește de rezervare — confirmați sau anulați.</p></div>
+    <div class="rule"><b>RU / RO</b><p>butoanele de sus schimbă limba paginii și a mesajelor botului.</p></div>
+  </div>
+  <p style="margin-top:22px">Aveți întrebări — apăsați <span class="kb">?</span> sus pe pagină: acolo e ajutorul și butonul «Raportați o eroare».</p>
+</div></section>
+
+<footer class="band foot"><div class="in">
+  <p>Numele, rezervările și conturile din imagini sunt inventate, ca exemplu. Chatul cu botul este arătat schematic. Pagina: <a href="https://booking.cru.md/">booking.cru.md</a>.</p>
+</div></footer>
+
+</body>
+</html>

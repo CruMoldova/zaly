@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>Как забронировать зал</title>
+<meta name="claude:search" content="Инструкция в картинках для сотрудников Cru: как забронировать зал офиса на странице «Календарь залов» (booking.cru.md) и как добавить бота Office Booking в Google Chat для уведомлений. Шаги с экранами телефона и компьютера: вход, бот, свободное время, форма, занятый зал, повтор, мои брони, правила. Цвета и шрифты по брендбуку Cru. Есть румынская версия.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Цвета Cru: желтый #FFD000, черный, белый, серый #F0EFEE; дополнительные — зеленый #24C976, киноварь #D34400, графит #565652 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#F0EFEE,#1b1b1a);--line:light-dark(#dcdad7,#333);--mut:light-dark(#565652,#bdbcb8);--y:#FFD000;--ok:light-dark(#e3f8ec,#0f2a1c);--okb:#24C976;--bad:light-dark(#fbe9e0,#331a0e);--badb:#D34400;--ylt:light-dark(#FFF3B8,#2b2508)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(25px,3.4vw,34px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.hero{background:#000;color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Sora,Inter,sans-serif;color:var(--y)}
+.brand img{height:64px;width:auto;margin:-14px -6px -14px -14px}
+.lang{display:flex;border:1.5px solid #fff;border-radius:999px;overflow:hidden;font-weight:700;font-size:14px}
+.lang a,.lang b{padding:5px 12px;text-decoration:none}.lang b{background:var(--y);color:#000}
+.lead{font-size:18px;color:#fff;margin:16px 0 26px}
+.go{display:inline-block;background:var(--y);color:#000;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;font-size:18px}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);color:#000;font:800 17px/34px Sora,sans-serif;text-align:center}
+.steps b{color:#fff}.steps span{color:#fff;opacity:.85}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pair .phone:nth-child(2){margin-top:48px}
+.phone{margin:0;border:7px solid #262626;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.35);position:relative}
+.crop{border-radius:16px;border-width:5px}
+.phone .win{overflow:hidden;aspect-ratio:var(--w,375)/var(--h,812)}
+.phone img{display:block;width:100%;transform:translateY(calc(-100% * var(--t,0) / var(--H,812)))}
+.pc{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.pc .bar3{height:22px;background:#e6e4e1;display:flex;gap:6px;align-items:center;padding-left:10px}.pc .bar3 i{width:9px;height:9px;border-radius:50%;background:#bdbab5}
+.pc .win{overflow:hidden;aspect-ratio:1280/var(--h,800)}.pc img{display:block;width:100%}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;text-align:center}
+.nav{position:sticky;top:0;z-index:5;background:var(--y);color:#000}
+.nav .in{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:none;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{background:#000;color:var(--y);outline:none}
+.sec{border-top:1px solid var(--line)}
+.sec:nth-of-type(even){background:var(--soft)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;align-items:start}.shots .phone{max-width:300px}
+.num{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.num .n{width:42px;height:42px;line-height:42px;font-size:20px}
+.num h2{margin:0}
+ul.f,ol.f{padding-left:0;list-style:none;margin:6px 0 14px;display:grid;gap:8px}
+ul.f li{padding-left:18px;position:relative}ul.f li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 1px #000}
+ol.f{counter-reset:s}ol.f li{counter-increment:s;padding-left:34px;position:relative}
+ol.f li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#000;color:var(--y);font:700 13px/24px Sora,sans-serif;text-align:center}
+.k{display:inline-block;background:var(--y);color:#000;font-weight:600;border-radius:999px;padding:0 10px;font-size:15px;white-space:nowrap}
+.kb{display:inline-block;border:1.5px solid currentColor;font-weight:600;border-radius:999px;padding:0 10px;font-size:15px;white-space:nowrap}
+.note{border-radius:12px;padding:14px 16px;margin:14px 0;max-width:66ch}
+.note.ok{background:var(--ok);border-left:5px solid var(--okb)}
+.note.bad{background:var(--bad);border-left:5px solid var(--badb)}
+.note.y{background:var(--ylt);border-left:5px solid var(--y)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 16px;font-size:15px}
+.legend span{display:flex;gap:8px;align-items:center}.legend i{width:30px;height:18px;border-radius:5px;display:inline-block}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:8px}
+.rule{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;border-top:5px solid var(--y)}
+.rule b{display:block;font:800 28px/1.05 Sora,sans-serif;margin-bottom:6px}
+.rule p{margin:0;font-size:15.5px}
+.foot{background:#000;color:#fff;font-size:14.5px}
+.foot p{max-width:none;opacity:.85}
+/* Схема чата с ботом (не снимок экрана) */
+.chat{max-width:360px;border:7px solid #262626;border-radius:30px;overflow:hidden;background:#fff;color:#1f1f1f;box-shadow:0 14px 40px rgba(0,0,0,.25);font-size:14.5px;line-height:1.4}
+.chat .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e3e3e3}
+.ava{flex:none;width:34px;height:34px;border-radius:50%;background:#000;display:grid;place-items:center}
+.ava img{width:30px}
+.chat .hd b{display:block;font-size:15px}.chat .hd small{color:#5f6368;font-size:12px}
+.chat .bd{padding:14px;display:grid;gap:10px;background:#fff}
+.chat .msg{display:flex;gap:10px;align-items:flex-start}
+.chat .who{font-size:12.5px;color:#5f6368;margin-bottom:3px}.chat .who b{color:#1f1f1f}
+.card{border:1px solid #dadce0;border-radius:12px;overflow:hidden}
+.card div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid #eee}.card div:first-child{border-top:0}
+.card i{font-style:normal;width:20px;text-align:center}
+.card span{flex:1}.card span b{display:block;font-size:14px}.card span small{color:#5f6368;font-size:12px}
+.card em{font-style:normal;font-size:12.5px;font-weight:600;color:#0b57d0;border:1px solid #c4c7c5;border-radius:999px;padding:3px 10px}
+.chat .in2{margin:0 14px 14px;border:1px solid #dadce0;border-radius:999px;padding:9px 14px;color:#80868b}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:8px 0 14px}
+.why div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.why b{display:block}
+.go2{display:inline-block;background:#000;color:var(--y);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;margin:4px 8px 4px 0}:root[data-theme=dark] .go2{background:var(--y);color:#000}@media(prefers-color-scheme:dark){.go2{background:var(--y);color:#000}}
+.links{margin:4px 0 14px}
+@media(max-width:820px){.hero .in,.row{grid-template-columns:1fr}.pair{max-width:520px}}
+@media(max-width:600px){.nav .in{padding-inline:12px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <div class="top">
+        <div class="brand"><img src="img/cru-white.svg" alt="Cru">Календарь залов</div>
+        <div class="lang" aria-label="Язык"><b>RU</b><a href="ro.html" lang="ro">RO</a></div>
+      </div>
+      <h1>Как забронировать зал</h1>
+      <p class="lead">Залы офиса бронируются на странице «Календарь залов» — с телефона или компьютера. Бот Office Booking в Google Chat присылает подтверждения и напоминания.</p>
+      <a class="go" href="https://booking.cru.md/">Открыть booking.cru.md</a>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b>Откройте booking.cru.md</b><br><span>первый раз войдите аккаунтом Cru</span></div></li>
+        <li><span class="n">2</span><div><b>Добавьте бота Office Booking в Google Chat</b><br><span>один раз — чтобы получать уведомления</span></div></li>
+        <li><span class="n">3</span><div><b>Нажмите свободное время у нужного зала</b><br><span>заполните мероприятие и счет и нажмите «Забронировать»</span></div></li>
+      </ol>
+    </div>
+    <div class="pair">
+      <figure class="phone"><div class="win"><img src="img/den.jpg" alt="Вид «День» на телефоне: карточки залов со свободным временем"></div></figure>
+      <figure class="phone"><div class="win"><img src="img/zapolneno.jpg" alt="Заполненная форма брони с кнопкой «Забронировать»"></div></figure>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Разделы"><div class="in">
+  <a href="#vhod">Вход</a><a href="#bot">Бот в Chat</a><a href="#vremya">Свободное время</a><a href="#forma">Форма</a><a href="#bron">Забронировать</a><a href="#zanyato">Если занято</a><a href="#povtor">Повтор</a><a href="#moi">Мои брони</a><a href="#pravila">Правила</a>
+</div></nav>
+
+<section class="band sec" id="vhod"><div class="in row">
+  <div>
+    <div class="num"><span class="n">1</span><h2>Откройте страницу и войдите</h2></div>
+    <p>Откройте <a href="https://booking.cru.md/"><b>booking.cru.md</b></a> и нажмите <span class="k">Открыть календарь залов</span>. Ссылка на календарь есть и в меню бота Office Booking в Google Chat.</p>
+    <p>Первый раз в новом браузере Google может попросить войти в аккаунт Cru (страница «Global ID»). Потом на календаре нажмите <span class="k">Войти через аккаунт Cru</span>. Дальше страница будет узнавать вас сама.</p>
+    <p>Пока вы не вошли, календарь можно только смотреть. Запасной способ входа — <span class="kb">🔑 Войти кодом</span>: код пришлет бот в Google Chat.</p>
+    <h3>Значок на экране телефона</h3>
+    <p>На <a href="https://booking.cru.md/">booking.cru.md</a> есть подсказка, как поставить значок «Залы Cru» на экран iPhone или Android — тогда календарь открывается одним нажатием.</p>
+    <div class="note y">Ссылку на календарь из меню бота никому не пересылайте: по ней бронируют от вашего имени.</div>
+  </div>
+  <div class="shots">
+    <figure class="phone crop" style="--h:530"><div class="win"><img src="img/vhod.jpg" alt="Страница booking.cru.md с кнопкой «Открыть календарь залов»"></div><figcaption>booking.cru.md</figcaption></figure>
+    <figure class="phone crop" style="--h:350"><div class="win"><img src="img/voiti.jpg" alt="Календарь до входа: кнопки «Войти через аккаунт Cru» и «Войти кодом»"></div><figcaption>Еще не вошли — кнопки входа</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="bot"><div class="in row">
+  <div>
+    <div class="num"><span class="n">2</span><h2>Добавьте бота в Google Chat</h2></div>
+    <p>Все сообщения о ваших бронях приходят от бота <b>Office Booking</b> в личный чат Google Chat. Добавить его нужно один раз — с телефона — в приложении Google Chat (<a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.google.android.apps.dynamite">Android</a>, <a target="_blank" rel="noopener" href="https://apps.apple.com/app/google-chat/id1163852619">iPhone</a>) или в Gmail, или на компьютере — <a target="_blank" rel="noopener" href="https://chat.google.com/"><b>chat.google.com</b></a>.</p>
+    <ol class="f">
+      <li>Откройте <a target="_blank" rel="noopener" href="https://chat.google.com/">Google Chat</a> и нажмите <span class="kb">＋ Новый чат</span>.</li>
+      <li>В поиске напишите <b>Office Booking</b>.</li>
+      <li>Выберите <b>Office Booking</b> с пометкой «Приложение» и начните чат.</li>
+      <li>Бот ответит «Здравствуйте!» и покажет меню — готово.</li>
+    </ol>
+    <div class="links"><a class="go2" target="_blank" rel="noopener" href="https://chat.google.com/">Открыть Google Chat</a><a class="go2" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.google.android.apps.dynamite">Chat для Android</a><a class="go2" target="_blank" rel="noopener" href="https://apps.apple.com/app/google-chat/id1163852619">Chat для iPhone</a></div>
+    <p style="font-size:15px;color:var(--mut)">Ссылки сразу на чат с ботом Google не дает — найдите его поиском, как в шаге 2.</p>
+    <h3>Что присылает бот</h3>
+    <div class="why">
+      <div><b>✅ Бронь создана</b>изменена или отменена</div>
+      <div><b>⏰ Напоминание</b>накануне: подтвердить или отменить</div>
+      <div><b>🙏 Просьбы уступить</b>и ответы на ваши просьбы</div>
+      <div><b>⏳ EUROPE</b>когда бронь подтвердили</div>
+      <div><b>🔑 Код для входа</b>если вход через аккаунт не получился</div>
+    </div>
+    <p>В меню бота тоже можно посмотреть свободные залы на сегодня и завтра, свои брони и открыть «Календарь залов».</p>
+    <div class="note y">Без бота брони работают, но вы не узнаете, что вас просят уступить зал, и пропустите напоминание.</div>
+  </div>
+  <figure style="margin:0">
+    <div class="chat" role="img" aria-label="Схема: личный чат с ботом Office Booking, приветствие и меню">
+      <div class="hd"><span class="ava"><img src="img/cru-white.svg" alt=""></span><div><b>Office Booking</b><small>Приложение</small></div></div>
+      <div class="bd">
+        <div class="msg"><div style="flex:1">
+          <div class="who"><b>Office Booking</b> · Приложение</div>
+          <p style="margin:0 0 8px">Здравствуйте! Я бот бронирования залов офиса.</p>
+          <div class="card">
+            <div><i>📅</i><span><b>Свободно сегодня</b><small>занятость всех залов</small></span><em>Открыть</em></div>
+            <div><i>🗓</i><span><b>Свободно завтра</b><small>занятость всех залов</small></span><em>Открыть</em></div>
+            <div><i>🔖</i><span><b>Мои брони</b><small>изменить или отменить</small></span><em>Открыть</em></div>
+            <div><i>🗂</i><span><b>Календарь залов</b><small>бронь в браузере</small></span><em>Открыть</em></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="in2">Сообщение</div>
+    </div>
+    <figcaption>Схема: так выглядит чат с ботом после добавления</figcaption>
+  </figure>
+</div></section>
+
+<section class="band sec" id="vremya"><div class="in">
+  <div class="row">
+    <div>
+      <div class="num"><span class="n">3</span><h2>Найдите свободное время</h2></div>
+      <p>На телефоне календарь открывается в виде <b>«День»</b>: у каждого зала видно, что занято, а под этим — кнопки со свободным временем, например <span class="kb">13:30–24:00</span>. Нажмите такую кнопку — откроется форма брони.</p>
+      <p>Другой день — полоска с днями недели вверху, стрелки <span class="kb">←</span> <span class="kb">→</span> или выбор даты. Переключатель <span class="kb">Месяц</span> <span class="kb">Неделя</span> <span class="kb">День</span> меняет вид.</p>
+      <h3>Что значат цвета</h3>
+      <div class="legend">
+        <span><i style="background:#FFD000"></i>занято</span>
+        <span><i style="background:#fff;border:2px dashed #FFD000"></i>ждет подтверждения</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#d6d3cf 0 4px,#e6e4e1 4px 8px)"></i>блокировка (зал закрыт)</span>
+        <span><i style="background:#F0EFEE;border:1px solid #dcdad7"></i>свободно</span>
+      </div>
+      <p>Ваши брони обведены черной рамкой. <span class="kb">🔍 Поиск</span> находит брони по слову, <span class="kb">Фильтр</span> оставляет нужные залы или только ваши брони.</p>
+    </div>
+    <figure class="phone" style="max-width:340px"><div class="win"><img src="img/den.jpg" alt="Вид «День»: залы AFRICA и ASIA с занятым и свободным временем"></div><figcaption>Телефон, вид «День»</figcaption></figure>
+  </div>
+  <h3 style="margin-top:34px">На компьютере</h3>
+  <p>На компьютере сразу видна вся неделя: залы по строкам, дни по столбцам. Нажмите на свободную клетку. В виде «День» время можно выбрать, протянув мышкой по строке зала.</p>
+  <div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <figure class="pc"><div class="bar3"><i></i><i></i><i></i></div><div class="win" style="--h:780"><img src="img/nedelya.jpg" alt="Вид «Неделя» на компьютере"></div><figcaption>Неделя</figcaption></figure>
+    <figure class="pc"><div class="bar3"><i></i><i></i><i></i></div><div class="win" style="--h:620"><img src="img/den-pk.jpg" alt="Вид «День» на компьютере: шкала времени по залам"></div><figcaption>День — можно протянуть мышкой</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="forma"><div class="in row">
+  <div>
+    <div class="num"><span class="n">4</span><h2>Заполните форму</h2></div>
+    <p>Дата, время и зал уже подставлены из того, что вы нажали. Остается немного:</p>
+    <ul class="f">
+      <li><b>Мероприятие</b> — вверху формы: что будет, например «Встреча команды».</li>
+      <li><b>Начало и Конец</b> — нажмите и выберите время из списка (шаг 10 минут). Конец после полуночи — бронь на ночь.</li>
+      <li><b>Зал</b> — можно выбрать несколько; <span class="kb">Весь 3 этаж</span> выбирает все залы 3 этажа сразу.</li>
+      <li><b>Счет</b> — начните печатать номер или название и выберите из списка. Или нажмите ▾, чтобы увидеть все. «Без оплаты» — только для залов 3 этажа.</li>
+      <li><b>Ответственный</b> — подставлено ваше имя. Если встречу ведет другой человек, впишите его.</li>
+      <li><b>Повтор</b> — если встреча регулярная (подробнее ниже).</li>
+    </ul>
+    <div class="note ok">Внизу формы страница сама проверяет зал. Зеленое <b>«Свободно»</b> — можно бронировать.</div>
+  </div>
+  <div class="shots">
+    <figure class="phone"><div class="win"><img src="img/forma.jpg" alt="Пустая форма «Новая бронь»"></div><figcaption>Форма открылась</figcaption></figure>
+    <figure class="phone crop" style="--t:180;--h:340"><div class="win"><img src="img/vremya.jpg" alt="Список времени начала"></div><figcaption>Выбор времени</figcaption></figure>
+    <figure class="phone crop" style="--h:330"><div class="win"><img src="img/schet.jpg" alt="Поиск счета: напечатали 12, в списке 1240 Students Ministry"></div><figcaption>Поиск счета по номеру</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="bron"><div class="in row">
+  <div>
+    <div class="num"><span class="n">5</span><h2>Нажмите «Забронировать»</h2></div>
+    <p>Когда все заполнено, нижняя кнопка становится желтой — <span class="k">Забронировать</span>. Пока чего-то не хватает, на ней написано, что заполнить.</p>
+    <p>После нажатия появится <b>«Забронировано: ASIA · 22.12 · 16:30–17:30»</b>, а бот пришлет сообщение о брони в личный чат. Бронь сразу видна всем в календаре и в Google Календаре «Office Calendar» — <a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/u/0?cid=Y3J1Lm9yZ19sYWp0amtnNWFmcXR1bm11OGI3bTM0Mjh0a0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t">добавьте его в свой список календарей</a>, чтобы видеть занятость залов рядом со своими встречами.</p>
+    <p>Ошиблись? Кнопка <span class="kb">✏️ Изменить</span> там же, или позже — в «Мои брони».</p>
+  </div>
+  <div class="shots">
+    <figure class="phone"><div class="win"><img src="img/zapolneno.jpg" alt="Заполненная форма, кнопка «Забронировать»"></div><figcaption>Все заполнено</figcaption></figure>
+    <figure class="phone"><div class="win"><img src="img/zabronirovano.jpg" alt="Сообщение «Забронировано»"></div><figcaption>Готово</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="zanyato"><div class="in row">
+  <div>
+    <div class="num"><span class="n">6</span><h2>Если время занято</h2></div>
+    <p>Страница покажет, кто занял зал и когда, и предложит ближайшее свободное время. Нажмите <span class="kb">Взять это время</span> — оно подставится в форму.</p>
+    <p>Если вам нужно именно это время, можно <b>попросить уступить</b>: напишите в поле «Почему вам нужен этот зал» и нажмите нижнюю кнопку <span class="k">Попросить уступить</span>. Владелец брони получит сообщение от бота и ответит «уступить» или «отказать». Если уступит, бронь создастся на вас.</p>
+    <div class="note bad">Между бронями одного зала нужно не меньше <b>30 минут</b>. Поэтому свободное время начинается не сразу после чужой брони.</div>
+  </div>
+  <figure class="phone" style="max-width:340px"><div class="win"><img src="img/zanyato.jpg" alt="Проверка «Занято» с ближайшим свободным временем и кнопкой «Взять это время»"></div><figcaption>Занято — предложено другое время</figcaption></figure>
+</div></section>
+
+<section class="band sec" id="povtor"><div class="in row">
+  <div>
+    <div class="num"><span class="n">7</span><h2>Регулярные встречи и несколько дат</h2></div>
+    <p>В поле <b>Повтор</b> выберите, как повторять: ежедневно, еженедельно, ежемесячно, по будням или «Другое…» (например, раз в две недели до нужной даты).</p>
+    <ul class="f">
+      <li><b>Несколько дат…</b> — отметьте нужные дни в календаре.</li>
+      <li><b>Разное время по дням…</b> — для конференций и лагерей, где каждый день свое время.</li>
+    </ul>
+    <p>Страница проверит каждую дату. Если часть занята, она скажет, например, «Свободно 3 из 4» — забронируются только свободные.</p>
+    <h3>Зал EUROPE</h3>
+    <p>Бронь EUROPE ждет подтверждения ответственного за зал. Пока он не подтвердил, бронь в календаре обведена пунктиром с ⏳, а когда подтвердит — бот вам напишет.</p>
+  </div>
+  <figure class="phone crop" style="--t:270;--h:320;max-width:360px"><div class="win"><img src="img/povtor.jpg" alt="Список вариантов повтора"></div><figcaption>Варианты повтора</figcaption></figure>
+</div></section>
+
+<section class="band sec" id="moi"><div class="in row">
+  <div>
+    <div class="num"><span class="n">8</span><h2>Мои брони: изменить, отменить, подтвердить</h2></div>
+    <p>Кнопка <span class="k">📋 Мои брони</span> вверху показывает все ваши будущие брони. Нажмите на бронь — появятся <span class="kb">Показать в календаре</span>, <span class="kb">✏️ Изменить</span> и <span class="kb">🗑 Отменить</span>.</p>
+    <p>У регулярной встречи страница спросит, что отменить или изменить: только эту дату, эту и последующие или все.</p>
+    <p><b>Число на кнопке</b> — сколько ждет вашего ответа: напоминание о брони или чья-то просьба уступить зал.</p>
+    <div class="note y">Накануне бот напоминает о брони. Если она еще нужна — нажмите <b>Подтвердить</b>, если нет — отмените, чтобы зал достался другим. Без ответа бронь не пропадет, но будет отмечена «не подтверждена».</div>
+  </div>
+  <div class="shots">
+    <figure class="phone crop" style="--h:530"><div class="win"><img src="img/moi.jpg" alt="Список «Мои брони» с кнопкой «Подтвердить»"></div><figcaption>Список броней</figcaption></figure>
+    <figure class="phone crop" style="--t:300;--h:230"><div class="win"><img src="img/izmenit.jpg" alt="Кнопки «Показать в календаре», «Изменить», «Отменить»"></div><figcaption>Нажали на бронь</figcaption></figure>
+    <figure class="phone crop" style="--t:300;--h:300"><div class="win"><img src="img/otmena.jpg" alt="Отмена регулярной встречи: только это, это и последующие, все"></div><figcaption>Отмена регулярной встречи</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="pravila"><div class="in">
+  <h2>Правила коротко</h2>
+  <div class="rules">
+    <div class="rule"><b>30 мин</b><p>между бронями одного зала.</p></div>
+    <div class="rule"><b>за 1 час</b><p>до начала — последний срок изменить или отменить свою бронь. Позже — только через администратора.</p></div>
+    <div class="rule"><b>3 этаж</b><p>«Без оплаты» можно только AFRICA, ASIA, EUROPE, AMERICA, AQUA.</p></div>
+    <div class="rule"><b>EUROPE</b><p>бронь ждет подтверждения ответственного за зал.</p></div>
+    <div class="rule"><b>накануне</b><p>бот напоминает о брони — подтвердите или отмените.</p></div>
+    <div class="rule"><b>RU / RO</b><p>кнопки вверху меняют язык страницы и сообщений бота.</p></div>
+  </div>
+  <p style="margin-top:22px">Остались вопросы — нажмите <span class="kb">?</span> вверху страницы: там помощь и кнопка «Сообщить об ошибке».</p>
+</div></section>
+
+<footer class="band foot"><div class="in">
+  <p>Имена, брони и счета на картинках выдуманы для примера. Чат с ботом показан схемой. Страница: <a href="https://booking.cru.md/">booking.cru.md</a>.</p>
+</div></footer>
+
+</body>
+</html>
